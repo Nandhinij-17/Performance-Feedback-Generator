@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Feedback Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>PerformAI</h2>
+        <p class="menu-title">MAIN MENU</p>
+        <a class="active" href="#">Dashboard</a>
+        <a href="#feedback">Generate Feedback</a>
+        <a href="#about">About Project</a>
+    </div>
+
+    <main class="main">
+        <header>
+            <div>
+                <h1>Performance Dashboard</h1>
+                <p>AI-powered performance evaluation system</p>
+            </div>
+            <span class="status">● System Active</span>
+        </header>
+
+        <section class="welcome">
+            <h2>Welcome to PerformAI 👋</h2>
+            <p>Generate meaningful performance feedback
+               for students and employees.</p>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Evaluations</p>
+                <h2 id="total">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Students</p>
+                <h2 id="students">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Employees</p>
+                <h2 id="employees">0</h2>
+            </div>
+        </section>
+
+        <section class="form-section" id="feedback">
+            <h2>Generate Performance Feedback</h2>
+            <p>Enter the details below to evaluate performance.</p>
+
+            <form id="feedbackForm">
+
+                <label>Person Name</label>
+                <input type="text" id="name"
+                       placeholder="Enter full name" required>
+
+                <label>Evaluation Type</label>
+                <select id="role" required>
+                    <option value="">Select type</option>
+                    <option value="Student">Student</option>
+                    <option value="Employee">Employee</option>
+                </select>
+
+                <label>Performance Score (%)</label>
+                <input type="number" id="score"
+                       min="0" max="100"
+                       placeholder="Enter score" required>
+
+                <label>Attendance (%)</label>
+                <input type="number" id="attendance"
+                       min="0" max="100"
+                       placeholder="Enter attendance" required>
+
+                <label>Assignment / Task Completion (%)</label>
+                <input type="number" id="completion"
+                       min="0" max="100"
+                       placeholder="Enter completion percentage" required>
+
+                <label>Additional Comments</label>
+                <textarea id="comments"
+                    placeholder="Enter additional observations"></textarea>
+
+                <button type="submit">Generate Feedback</button>
+            </form>
+
+            <div id="result" class="result">
+                <h2>Generated Feedback</h2>
+                <p id="feedbackText"></p>
+                <button type="button" id="downloadPDF">
+    Download PDF Report
+</button>
+            </div>
+        </section>
+
+<section class="analytics-section">
+    <h2>Performance Analytics</h2>
+    <p>Visual overview of student and employee evaluations.</p>
+
+    <div class="analytics-cards">
+        <div class="analytics-card">
+            <h3>Total Evaluations</h3>
+            <h2 id="analyticsTotal">0</h2>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Average Performance</h3>
+            <h2 id="averageScore">0%</h2>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <h3>Student vs Employee Evaluations</h3>
+        <canvas id="roleChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+        <h3>Performance Score Comparison</h3>
+        <canvas id="performanceChart"></canvas>
+    </div>
+</section>
+
+<section class="form-section" id="history">
+    <h2>Feedback History</h2>
+    <p>Previously generated performance evaluations.</p>
+
+    <div class="history-actions">
+        <button type="button" id="clearHistory">
+            Clear History
+        </button>
+    </div>
+
+    <div style="overflow-x:auto">
+        <table id="historyTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Score</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+        </table>
+    </div>
+</section>
+
+        <footer id="about">
+            Performance Feedback Generator | AI & Data Science Project
+        </footer>
+    </main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
